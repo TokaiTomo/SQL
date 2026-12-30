@@ -55,12 +55,21 @@ JOIN Salesman ON CUSTOMER.CITY = Salesman.city;
 SELECT CUSTOMER.CUST_NAME, Salesman.name,Salesman.city
 FROM CUSTOMER
 JOIN Salesman ON CUSTOMER.SALESMAN_ID = Salesman.Salesman_id;
+SELECT Orders.ord_no, Customer.cust_name,
 
-SELECT Orders.ord_no, CUSTOMER.CUST_NAME, Orders.customer_id, Orders.Salesman_id
+Orders.customer_id, Orders.Salesman_id
+
 FROM Orders
-JOIN Customer ON Orders.customer_id = CUSTOMER.CUST_ID
-JOIN Salesman ON Orders.Salesman_id = CUSTOMER.SALESMAN_ID
-WHERE Customer.city <> Salesman.city;
+
+JOIN Customer
+
+ON Orders.customer_id = CUSTOMER.CUST_ID
+
+JOIN Salesman
+
+ON Orders.Salesman_id = Salesman.Salesman_id
+
+WHERE CUSTOMER.CITY <> Salesman.city;
 
 SELECT Orders.ord_no,Customer.CUST_NAME
 FROM Orders 
